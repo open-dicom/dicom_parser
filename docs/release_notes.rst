@@ -1,6 +1,17 @@
 Release Notes
 =============
 
+1.3.0
+-----
+  * Deprecated the package: this is the last release. See the README for a
+    maintained replacement for each feature. Importing *dicom_parser* now
+    emits a :class:`DeprecationWarning`.
+  * Added support for pydicom 3 and Python 3.9 to 3.14, and dropped Python 3.6
+    to 3.8.
+  * Fixed ASCCONV parsing on Python 3.14 (#127, by @juliam98).
+  * Detect the acquisition label of fieldmap scans for BIDS paths (#121, by
+    @GalKepler).
+
 1.2.1
 -----
   * Fixed Siemens CSA ASCCONV header parsing (#85).
