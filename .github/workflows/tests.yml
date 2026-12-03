@@ -26,7 +26,7 @@ jobs:
           - python-version: "3.14"
             pydicom-version: "pydicom>=2.1,<2.2"
     name: "Python ${{ matrix.python-version }}, ${{ matrix.pydicom-version }}"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.9
     steps:
     - uses: actions/checkout@v4
     - name: "Set up Python ${{ matrix.python-version }}"
