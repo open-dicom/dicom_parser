@@ -35,7 +35,7 @@ class DataElement:
         self.tag: tuple = parse_tag(self.raw.tag)
         self.keyword: str = self.parse_keyword()
         self.value_multiplicity: int = self.raw.VM
-        self.description: str = self.raw.description()
+        self.description: str = self.raw.name
 
         self._value = None
         self.warnings = []
@@ -75,7 +75,7 @@ class DataElement:
             Private data element keyword
         """
         pattern = self.PRIVATE_ELEMENT_DESCRIPTION_PATTERN
-        description = self.raw.description()
+        description = self.raw.name
         private_element_description = re.findall(pattern, description)
         if private_element_description:
             keyword = private_element_description[0]
@@ -192,7 +192,7 @@ class DataElement:
         # TODO: This should probably be changed to simply check if the tag's
         # group number is odd.
         pattern = self.PRIVATE_ELEMENT_DESCRIPTION_PATTERN
-        description = self.raw.description()
+        description = self.raw.name
         return bool(re.match(pattern, description))
 
     @property

@@ -643,7 +643,7 @@ class Header:
         if data_elements:
             df = pd.concat(data_elements, axis=1).transpose()
             df.columns = self.DATAFRAME_COLUMNS
-            df.set_index(self.DATAFRAME_INDEX, inplace=True)
+            df = df.set_index(self.DATAFRAME_INDEX)
             df.style.set_properties(**{"text-align": "left"})
             return df
         else:
